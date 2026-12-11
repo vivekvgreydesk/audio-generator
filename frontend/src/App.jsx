@@ -41,7 +41,11 @@ async function readGradioResult(response) {
       }
 
       if (event === 'error') {
-        throw new Error(typeof data === 'string' ? data : data?.error || 'Hugging Face generation failed.')
+        throw new Error(
+          typeof data === 'string'
+            ? data
+            : data?.error || 'Hugging Face GPU request failed. Your ZeroGPU quota may be exhausted; try again after it resets.',
+        )
       }
       if (event === 'complete') return data
     }

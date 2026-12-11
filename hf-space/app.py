@@ -133,7 +133,9 @@ class StableAudioSpaceModel:
 MODEL = StableAudioSpaceModel()
 
 
-@spaces.GPU(duration=180, size="large")
+# Stable Audio SFX requests normally finish within one minute. A shorter
+# reservation keeps free ZeroGPU requests eligible as the daily quota declines.
+@spaces.GPU(duration=60, size="large")
 def generate_audio(
     prompt,
     negative_prompt,
