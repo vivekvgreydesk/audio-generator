@@ -12,6 +12,99 @@ const CATEGORY_LIBRARY = Object.fromEntries(
 )
 
 const MODEL_LABEL = 'Stable Audio 3 Small SFX'
+const REMOTE_AUDIO_API_BASE_URL = (import.meta.env.VITE_AUDIO_API_BASE_URL || '').replace(/\/+$/, '')
+const USE_REMOTE_AUDIO_API = Boolean(REMOTE_AUDIO_API_BASE_URL)
+
+async function readGradioResult(response) {
+  if (!response.body) throw new Error('The Hugging Face generation stream is unavailable.')
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+
+  while (true) {
+    const { value, done } = await reader.read()
+    buffer += decoder.decode(value || new Uint8Array(), { stream: !done })
+    const blocks = buffer.split(/\r?\n\r?\n/)
+    buffer = blocks.pop() || ''
+
+    for (const block of blocks) {
+      const event = block.match(/^event:\s*(.+)$/m)?.[1]?.trim()
+      const dataLine = block.match(/^data:\s*(.*)$/m)?.[1]?.trim()
+      if (!dataLine) continue
+
+      let data = dataLine
+      try {
+        data = JSON.parse(dataLine)
+      } catch {
+        // Some Gradio status events contain plain text.
+      }
+
+      if (event === 'error') {
+        throw new Error(typeof data === 'string' ? data : data?.error || 'Hugging Face generation failed.')
+      }
+      if (event === 'complete') return data
+    }
+
+    if (done) break
+  }
+
+  throw new Error('The Hugging Face Space ended without returning audio.')
+}
+
+function resolveGradioAudioUrl(result) {
+  const candidate = Array.isArray(result) ? result[0] : result
+  if (typeof candidate === 'string') {
+    if (candidate.startsWith('data:') || candidate.startsWith('http')) return candidate
+    return `${REMOTE_AUDIO_API_BASE_URL}/file=${candidate}`
+  }
+  if (candidate?.url) return candidate.url
+  if (candidate?.path) {
+    return candidate.path.startsWith('http')
+      ? candidate.path
+      : `${REMOTE_AUDIO_API_BASE_URL}/file=${candidate.path}`
+  }
+  if (candidate?.data) return `data:audio/wav;base64,${candidate.data}`
+  throw new Error('Hugging Face returned no audio file.')
+}
+
+async function generateWithHuggingFace(payload) {
+  const startResponse = await fetch(`${REMOTE_AUDIO_API_BASE_URL}/gradio_api/call/generate_audio`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      data: [
+        payload.prompt,
+        payload.negative_prompt || '',
+        payload.duration,
+        payload.steps,
+        payload.cfg_scale,
+        payload.seed,
+        payload.sampler_type,
+        payload.duration_padding_sec,
+        payload.apg_scale,
+        payload.chunked_decode,
+      ],
+    }),
+  })
+
+  if (!startResponse.ok) {
+    throw new Error(`Hugging Face request failed (${startResponse.status}).`)
+  }
+
+  const { event_id: eventId } = await startResponse.json()
+  if (!eventId) throw new Error('Hugging Face did not return a generation event.')
+
+  const resultResponse = await fetch(`${REMOTE_AUDIO_API_BASE_URL}/gradio_api/call/generate_audio/${eventId}`)
+  if (!resultResponse.ok) {
+    throw new Error(`Hugging Face result request failed (${resultResponse.status}).`)
+  }
+
+  const result = await readGradioResult(resultResponse)
+  const audioResponse = await fetch(resolveGradioAudioUrl(result))
+  if (!audioResponse.ok) throw new Error('Hugging Face returned an unavailable audio file.')
+  return audioResponse.blob()
+}
 
 function SparkIcon() {
   return (
@@ -207,35 +300,43 @@ export default function App() {
     setError('')
     setIsGenerating(true)
     try {
-      const response = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          prompt: finalPrompt,
-          negative_prompt: negativePrompt.trim() || defaultNegativePrompt || null,
-          duration: Number(duration),
-          steps: Number(steps),
-          cfg_scale: Number(cfgScale),
-          seed: Number(seed),
-          sampler_type: samplerType,
-          chunked_decode: chunkedDecode,
-          duration_padding_sec: Number(durationPadding),
-          apg_scale: Number(apgScale),
-        }),
-      })
-
-      if (!response.ok) {
-        let message = 'The model could not generate audio.'
-        try {
-          const body = await response.json()
-          message = body.detail || message
-        } catch {
-          // Keep the friendly fallback when the server does not return JSON.
-        }
-        throw new Error(message)
+      const generationPayload = {
+        prompt: finalPrompt,
+        negative_prompt: negativePrompt.trim() || defaultNegativePrompt || null,
+        duration: Number(duration),
+        steps: Number(steps),
+        cfg_scale: Number(cfgScale),
+        seed: Number(seed),
+        sampler_type: samplerType,
+        chunked_decode: chunkedDecode,
+        duration_padding_sec: Number(durationPadding),
+        apg_scale: Number(apgScale),
       }
 
-      const nextUrl = URL.createObjectURL(await response.blob())
+      let audioBlob
+      if (USE_REMOTE_AUDIO_API) {
+        audioBlob = await generateWithHuggingFace(generationPayload)
+      } else {
+        const response = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(generationPayload),
+        })
+
+        if (!response.ok) {
+          let message = 'The model could not generate audio.'
+          try {
+            const body = await response.json()
+            message = body.detail || message
+          } catch {
+            // Keep the friendly fallback when the server does not return JSON.
+          }
+          throw new Error(message)
+        }
+        audioBlob = await response.blob()
+      }
+
+      const nextUrl = URL.createObjectURL(audioBlob)
       const nextAudio = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
         url: nextUrl,
@@ -254,7 +355,9 @@ export default function App() {
     } catch (generationError) {
       setError(
         generationError instanceof TypeError
-          ? 'Cannot reach the model API. Start the app with npm run dev from the project root.'
+          ? USE_REMOTE_AUDIO_API
+            ? 'Cannot reach the Hugging Face audio Space. Check the Vercel API URL and Space status.'
+            : 'Cannot reach the model API. Start the app with npm run dev from the project root.'
           : generationError.message || 'Could not reach the generation server.',
       )
     } finally {
@@ -275,7 +378,7 @@ export default function App() {
           <span className="brand-mark"><SparkIcon /></span>
           <span>sonic<span className="brand-accent">forge</span></span>
         </a>
-        <div className="model-pill"><span className="status-dot" /> local model <b>small sfx</b></div>
+        <div className="model-pill"><span className="status-dot" /> {USE_REMOTE_AUDIO_API ? 'remote model' : 'local model'} <b>small sfx</b></div>
       </nav>
 
       <section className="hero">

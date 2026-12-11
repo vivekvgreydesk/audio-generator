@@ -2,6 +2,7 @@ import json
 import os
 import subprocess
 import sys
+import traceback
 from pathlib import Path
 
 
@@ -147,18 +148,22 @@ def generate_audio(
 ):
     if not prompt or len(prompt.strip()) < 3:
         raise gr.Error("Enter a sound prompt first.")
-    return MODEL.generate(
-        prompt,
-        negative_prompt,
-        duration,
-        steps,
-        cfg_scale,
-        seed,
-        sampler_type,
-        duration_padding_sec,
-        apg_scale,
-        chunked_decode,
-    )
+    try:
+        return MODEL.generate(
+            prompt,
+            negative_prompt,
+            duration,
+            steps,
+            cfg_scale,
+            seed,
+            sampler_type,
+            duration_padding_sec,
+            apg_scale,
+            chunked_decode,
+        )
+    except Exception as exc:
+        traceback.print_exc()
+        raise gr.Error(f"Audio generation failed: {type(exc).__name__}: {exc}") from exc
 
 
 with gr.Blocks(title="Sonic Forge SFX") as demo:
@@ -207,4 +212,4 @@ with gr.Blocks(title="Sonic Forge SFX") as demo:
     )
 
 
-demo.launch()
+demo.launch(show_error=True)
