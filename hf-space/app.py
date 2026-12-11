@@ -31,7 +31,13 @@ import gradio as gr
 import numpy as np
 import spaces
 import torch
+import torchaudio
 from huggingface_hub import snapshot_download
+
+print(
+    f"Sonic Forge runtime: torch={torch.__version__}, torchaudio={torchaudio.__version__}",
+    flush=True,
+)
 
 
 MODEL_REPO = "stabilityai/stable-audio-3-small-sfx"
