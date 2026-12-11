@@ -72,7 +72,7 @@ function resolveGradioAudioUrl(result) {
   throw new Error('Hugging Face returned no audio file.')
 }
 
-async function generateWithHuggingFace(payload) {
+async function generateDirectWithHuggingFace(payload) {
   const startResponse = await fetch(`${REMOTE_AUDIO_API_BASE_URL}/gradio_api/call/generate_audio`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -108,6 +108,54 @@ async function generateWithHuggingFace(payload) {
   const audioResponse = await fetch(resolveGradioAudioUrl(result))
   if (!audioResponse.ok) throw new Error('Hugging Face returned an unavailable audio file.')
   return audioResponse.blob()
+}
+
+const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
+
+async function generateWithVercelProxy(payload) {
+  const startResponse = await fetch('/api/generate-start', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+
+  const startBody = await startResponse.json().catch(() => ({}))
+  if (!startResponse.ok) {
+    throw new Error(startBody.detail || 'Vercel could not start the Hugging Face request.')
+  }
+  if (!startBody.event_id) throw new Error('Hugging Face did not return a generation event.')
+
+  const deadline = Date.now() + 180_000
+  while (Date.now() < deadline) {
+    const statusResponse = await fetch(`/api/generate-status?event_id=${encodeURIComponent(startBody.event_id)}`, {
+      cache: 'no-store',
+    })
+    const statusBody = await statusResponse.json().catch(() => ({}))
+
+    if (!statusResponse.ok) {
+      throw new Error(statusBody.detail || 'Vercel could not read the Hugging Face request.')
+    }
+    if (statusBody.status === 'error') {
+      throw new Error(statusBody.detail || 'Hugging Face generation failed.')
+    }
+    if (statusBody.status === 'complete') {
+      const audioResponse = await fetch(resolveGradioAudioUrl(statusBody.data))
+      if (!audioResponse.ok) throw new Error('Hugging Face returned an unavailable audio file.')
+      return audioResponse.blob()
+    }
+
+    await wait(1500)
+  }
+
+  throw new Error('Audio generation timed out. The Hugging Face GPU may be busy; please try again.')
+}
+
+async function generateWithHuggingFace(payload) {
+  // Local development can call the public Space directly. Production uses the
+  // Vercel proxy so the Hugging Face token never reaches the browser.
+  return import.meta.env.PROD
+    ? generateWithVercelProxy(payload)
+    : generateDirectWithHuggingFace(payload)
 }
 
 function SparkIcon() {
