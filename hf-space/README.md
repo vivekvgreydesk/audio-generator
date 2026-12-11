@@ -1,5 +1,5 @@
 ---
-title: Sonic Forge SFX
+title: Sonic Forge Medium
 emoji: 🔊
 colorFrom: purple
 colorTo: pink
@@ -9,9 +9,9 @@ python_version: "3.12"
 app_file: app.py
 pinned: false
 models:
-  - stabilityai/stable-audio-3-small-sfx
+  - stabilityai/stable-audio-3-medium
 ---
 
-# Sonic Forge SFX
+# Sonic Forge Medium
 
-Generate realistic sound effects with Stable Audio 3 Small SFX on Hugging Face ZeroGPU.
+Generate audio with Stable Audio 3 Medium on Hugging Face ZeroGPU.

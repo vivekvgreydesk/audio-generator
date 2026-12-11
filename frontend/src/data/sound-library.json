@@ -24,7 +24,7 @@
           "nature",
           "household"
         ],
-        "model": "stabilityai/stable-audio-3-small-sfx",
+        "model": "stabilityai/stable-audio-3-medium",
         "inputField": "prompt",
         "applyKidsPromptPrefix": false
       },

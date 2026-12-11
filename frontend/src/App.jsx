@@ -11,7 +11,7 @@ const CATEGORY_LIBRARY = Object.fromEntries(
   soundLibrary.categories.map((category) => [category.id, category]),
 )
 
-const MODEL_LABEL = 'Stable Audio 3 Small SFX'
+const MODEL_LABEL = 'Stable Audio 3 Medium'
 const REMOTE_AUDIO_API_BASE_URL = (import.meta.env.VITE_AUDIO_API_BASE_URL || '').replace(/\/+$/, '')
 const USE_REMOTE_AUDIO_API = Boolean(REMOTE_AUDIO_API_BASE_URL)
 
@@ -430,7 +430,7 @@ export default function App() {
           <span className="brand-mark"><SparkIcon /></span>
           <span>sonic<span className="brand-accent">forge</span></span>
         </a>
-        <div className="model-pill"><span className="status-dot" /> {USE_REMOTE_AUDIO_API ? 'remote model' : 'local model'} <b>small sfx</b></div>
+        <div className="model-pill"><span className="status-dot" /> {USE_REMOTE_AUDIO_API ? 'remote model' : 'local model'} <b>medium</b></div>
       </nav>
 
       <section className="hero">

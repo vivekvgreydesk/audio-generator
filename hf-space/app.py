@@ -40,7 +40,7 @@ print(
 )
 
 
-MODEL_REPO = "stabilityai/stable-audio-3-small-sfx"
+MODEL_REPO = "stabilityai/stable-audio-3-medium"
 NEGATIVE_DEFAULT = (
     "music, melody, rhythm, singing, speech, human voice, synthetic tones, "
     "electronic artifacts, distortion, clipping, excessive reverb, unrelated sounds"
@@ -139,7 +139,7 @@ class StableAudioSpaceModel:
 MODEL = StableAudioSpaceModel()
 
 
-# Stable Audio SFX requests normally finish within one minute. A shorter
+# Stable Audio Medium requests normally finish within one minute. A shorter
 # reservation keeps free ZeroGPU requests eligible as the daily quota declines.
 @spaces.GPU(duration=60, size="large")
 def generate_audio(
@@ -174,8 +174,8 @@ def generate_audio(
         raise gr.Error(f"Audio generation failed: {type(exc).__name__}: {exc}") from exc
 
 
-with gr.Blocks(title="Sonic Forge SFX") as demo:
-    gr.Markdown("# Sonic Forge SFX\nGenerate realistic sound effects with Stable Audio 3 Small SFX.")
+with gr.Blocks(title="Sonic Forge Medium") as demo:
+    gr.Markdown("# Sonic Forge Medium\nGenerate audio with Stable Audio 3 Medium.")
     prompt = gr.Textbox(
         label="Sound prompt",
         placeholder="Realistic helicopter rotor blades and low engine hum, isolated recording, no music",
