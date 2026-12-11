@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Node and Vite
+node_modules/
+frontend/node_modules/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Downloaded model weights
+models/
+/stable-audio-3-small-sfx/
+*.safetensors
+*.ckpt
+*.pt
+
+# Generated audio and outputs
+outputs/
+*.wav
+*.mp3
+*.flac
+
+# Local tooling
+.DS_Store
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+
+# React app
+frontend/dist/
+

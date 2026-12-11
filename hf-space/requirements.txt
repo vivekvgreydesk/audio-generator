@@ -1,0 +1,10 @@
+gradio>=4.44
+spaces>=0.39
+huggingface-hub>=1.7.1
+transformers>=5.8.0
+einops>=0.8.2
+einops-exts>=0.0.4
+safetensors>=0.7.0
+soundfile>=0.13.1
+torchaudio==2.7.1
+tqdm>=4.67.3

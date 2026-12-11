@@ -1,0 +1,14 @@
+# Lightweight API dependencies.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+
+# Stable Audio 3 runtime dependencies. PyTorch is intentionally not listed;
+# keep the existing local PyTorch installation and install the runtime with
+# --no-deps when needed.
+einops>=0.8.2
+einops-exts>=0.0.4
+safetensors>=0.7.0
+transformers>=5.8.0
+huggingface-hub>=1.7.1
+soundfile>=0.13.1
+tqdm>=4.67.3

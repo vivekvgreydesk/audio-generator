@@ -1,0 +1,606 @@
+{
+  "settings": {
+    "soundEffectPromptPrefix": "Realistic isolated sound-effect recording, natural acoustic character, clear foreground source, natural timing, minimal background ambience.",
+    "soundEffectNegativePrompt": "music, melody, rhythm, singing, speech, human voice, synthetic tones, electronic artifacts, distortion, clipping, excessive reverb, unrelated sounds",
+    "spokenSoundInstruction": "Speak only the supplied text once, in a natural friendly childlike English voice, with clear pronunciation and natural timing. Dry solo voice, no singing, music, effects or additional words.",
+    "generationRouting": {
+      "speech": {
+        "categories": [
+          "numbers",
+          "alphabet"
+        ],
+        "engine": "tts",
+        "voiceStyle": "childlike",
+        "language": "en-US",
+        "applyKidsPromptPrefix": false,
+        "inputField": "text"
+      },
+      "soundEffects": {
+        "categories": [
+          "birds",
+          "animals",
+          "instruments",
+          "vehicles",
+          "nature",
+          "household"
+        ],
+        "model": "stabilityai/stable-audio-3-small-sfx",
+        "inputField": "prompt",
+        "applyKidsPromptPrefix": false
+      },
+      "custom": {
+        "category": "prompt",
+        "defaultEngine": "soundEffects"
+      },
+      "postProcessing": {
+        "trimExcessSilence": true,
+        "normalizePlaybackVolume": true,
+        "avoidClipping": true
+      }
+    }
+  },
+  "categories": [
+    {
+      "id": "prompt",
+      "label": "Prompt only",
+      "description": "Describe any sound in your own words.",
+      "items": []
+    },
+    {
+      "id": "numbers",
+      "label": "Numbers",
+      "description": "Single spoken English number names.",
+      "recommendedDuration": 2,
+      "items": [
+        {
+          "id": "zero",
+          "label": "Zero",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"zero\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "zero"
+        },
+        {
+          "id": "one",
+          "label": "One",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"one\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "one"
+        },
+        {
+          "id": "two",
+          "label": "Two",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"two\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "two"
+        },
+        {
+          "id": "three",
+          "label": "Three",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"three\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "three"
+        },
+        {
+          "id": "four",
+          "label": "Four",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"four\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "four"
+        },
+        {
+          "id": "five",
+          "label": "Five",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"five\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "five"
+        },
+        {
+          "id": "six",
+          "label": "Six",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"six\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "six"
+        },
+        {
+          "id": "seven",
+          "label": "Seven",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"seven\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "seven"
+        },
+        {
+          "id": "eight",
+          "label": "Eight",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"eight\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "eight"
+        },
+        {
+          "id": "nine",
+          "label": "Nine",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"nine\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "nine"
+        },
+        {
+          "id": "ten",
+          "label": "Ten",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"ten\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "ten"
+        }
+      ]
+    },
+    {
+      "id": "alphabet",
+      "label": "Alphabet",
+      "description": "Single spoken English letter names (US pronunciation).",
+      "recommendedDuration": 2,
+      "items": [
+        {
+          "id": "a",
+          "label": "A",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"ay\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "ay"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"bee\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "bee"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"see\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "see"
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"dee\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "dee"
+        },
+        {
+          "id": "e",
+          "label": "E",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"ee\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "ee"
+        },
+        {
+          "id": "f",
+          "label": "F",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"ef\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "ef"
+        },
+        {
+          "id": "g",
+          "label": "G",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"jee\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "jee"
+        },
+        {
+          "id": "h",
+          "label": "H",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"aitch\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "aitch"
+        },
+        {
+          "id": "i",
+          "label": "I",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"eye\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "eye"
+        },
+        {
+          "id": "j",
+          "label": "J",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"jay\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "jay"
+        },
+        {
+          "id": "k",
+          "label": "K",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"kay\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "kay"
+        },
+        {
+          "id": "l",
+          "label": "L",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"el\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "el"
+        },
+        {
+          "id": "m",
+          "label": "M",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"em\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "em"
+        },
+        {
+          "id": "n",
+          "label": "N",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"en\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "en"
+        },
+        {
+          "id": "o",
+          "label": "O",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"oh\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "oh"
+        },
+        {
+          "id": "p",
+          "label": "P",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"pee\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "pee"
+        },
+        {
+          "id": "q",
+          "label": "Q",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"cue\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "cue"
+        },
+        {
+          "id": "r",
+          "label": "R",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"ar\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "ar"
+        },
+        {
+          "id": "s",
+          "label": "S",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"ess\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "ess"
+        },
+        {
+          "id": "t",
+          "label": "T",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"tee\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "tee"
+        },
+        {
+          "id": "u",
+          "label": "U",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"you\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "you"
+        },
+        {
+          "id": "v",
+          "label": "V",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"vee\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "vee"
+        },
+        {
+          "id": "w",
+          "label": "W",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"double-you\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "double-you"
+        },
+        {
+          "id": "x",
+          "label": "X",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"ex\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "ex"
+        },
+        {
+          "id": "y",
+          "label": "Y",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"why\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "why"
+        },
+        {
+          "id": "z",
+          "label": "Z",
+          "prompt": "One isolated recording of a natural childlike English speaking voice saying \"zee\" exactly once. Clear pronunciation, normal conversational pace, dry solo voice. No other words, singing, music or sound effects.",
+          "text": "zee"
+        }
+      ]
+    },
+    {
+      "id": "birds",
+      "label": "Birds",
+      "description": "Authentic, recognizable birds recordings for educational playback.",
+      "items": [
+        {
+          "id": "sparrow",
+          "label": "Sparrow",
+          "prompt": "House sparrow, several short high-pitched chirps and quick irregular chirrup notes. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "eagle",
+          "label": "Eagle",
+          "prompt": "Bald eagle, a short series of high-pitched thin whistling chirps, authentic eagle vocalization. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "owl",
+          "label": "Owl",
+          "prompt": "Great horned owl, low rounded resonant hoo-hoo hoots with natural pauses. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "parrot",
+          "label": "Parrot",
+          "prompt": "Parrot, two distinct nasal squawks with a slightly raspy rising pitch. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "crow",
+          "label": "Crow",
+          "prompt": "American crow, three distinct rough nasal caw calls with pauses. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "pigeon",
+          "label": "Pigeon",
+          "prompt": "Rock pigeon, low rolling throaty coo-coo calls. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "peacock",
+          "label": "Peacock",
+          "prompt": "Indian peacock, two loud nasal rising meow-like calls with natural pauses. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "rooster",
+          "label": "Rooster",
+          "prompt": "Domestic rooster, one complete cock-a-doodle-doo crow with its natural rising and falling pitch. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "duck",
+          "label": "Duck",
+          "prompt": "Domestic mallard duck, several short nasal quacks in succession. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "goose",
+          "label": "Goose",
+          "prompt": "Domestic goose, two resonant nasal honks with a short pause. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        }
+      ],
+      "recommendedDuration": 5
+    },
+    {
+      "id": "animals",
+      "label": "Animals",
+      "description": "Authentic, recognizable animals recordings for educational playback.",
+      "items": [
+        {
+          "id": "dog",
+          "label": "Dog",
+          "prompt": "Domestic dog, two short natural medium-pitched barks separated by a pause. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "cat",
+          "label": "Cat",
+          "prompt": "Domestic cat, one clear natural rising and falling meow. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "lion",
+          "label": "Lion",
+          "prompt": "Adult male lion, one deep resonant throaty roar with natural rumbling decay. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "tiger",
+          "label": "Tiger",
+          "prompt": "Adult tiger, one coarse low-pitched growling roar with a raspy breathy finish. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "elephant",
+          "label": "Elephant",
+          "prompt": "Elephant, one distinctive brassy rising trunk trumpet with natural wavering pitch. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "horse",
+          "label": "Horse",
+          "prompt": "Horse, one full neigh with a high rising whinny and descending flutter. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "cow",
+          "label": "Cow",
+          "prompt": "Domestic cow, one sustained low nasal moo with natural pitch variation. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "sheep",
+          "label": "Sheep",
+          "prompt": "Domestic sheep, two wavering nasal baa bleats separated by a pause. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "monkey",
+          "label": "Monkey",
+          "prompt": "Monkey, macaque, a short burst of high-pitched chattering and squeaky calls. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "wolf",
+          "label": "Wolf",
+          "prompt": "Gray wolf, one sustained rising and falling resonant howl. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        }
+      ],
+      "recommendedDuration": 5
+    },
+    {
+      "id": "instruments",
+      "label": "Music instruments",
+      "description": "Authentic, recognizable music instruments recordings for educational playback.",
+      "items": [
+        {
+          "id": "piano",
+          "label": "Piano",
+          "prompt": "Solo acoustic grand piano, four separated mid-register notes, struck strings with clear hammer attack and natural decay. Clean solo acoustic instrument recording, natural note attacks and decay, no accompaniment or vocals."
+        },
+        {
+          "id": "acoustic-guitar",
+          "label": "Acoustic guitar",
+          "prompt": "Solo steel-string acoustic guitar, four fingerpicked notes, warm plucked string resonance and natural decay. Clean solo acoustic instrument recording, natural note attacks and decay, no accompaniment or vocals."
+        },
+        {
+          "id": "violin",
+          "label": "Violin",
+          "prompt": "Solo acoustic violin, a short four-note bowed phrase, bright sustained upper-register string tone. Clean solo acoustic instrument recording, natural note attacks and decay, no accompaniment or vocals."
+        },
+        {
+          "id": "flute",
+          "label": "Flute",
+          "prompt": "Solo concert flute, four distinct mid-register notes with airy breath and clear pitched tone. Clean solo acoustic instrument recording, natural note attacks and decay, no accompaniment or vocals."
+        },
+        {
+          "id": "saxophone",
+          "label": "Saxophone",
+          "prompt": "Solo alto saxophone, a short four-note phrase with warm reedy buzzing tone. Clean solo acoustic instrument recording, natural note attacks and decay, no accompaniment or vocals."
+        },
+        {
+          "id": "drums",
+          "label": "Drums",
+          "prompt": "Acoustic drum kit, a simple short rhythm of kick drum, snare and closed hi-hat. Clean solo acoustic instrument recording, natural note attacks and decay, no accompaniment or vocals."
+        },
+        {
+          "id": "trumpet",
+          "label": "Trumpet",
+          "prompt": "Solo acoustic trumpet, three clear mid-register notes with bright brass resonance. Clean solo acoustic instrument recording, natural note attacks and decay, no accompaniment or vocals."
+        },
+        {
+          "id": "sitar",
+          "label": "Sitar",
+          "prompt": "Solo Indian sitar, four plucked notes with characteristic buzzing jawari tone and sympathetic string resonance. Clean solo acoustic instrument recording, natural note attacks and decay, no accompaniment or vocals."
+        },
+        {
+          "id": "cello",
+          "label": "Cello",
+          "prompt": "Solo acoustic cello, three sustained bowed low-register notes with warm resonant string tone. Clean solo acoustic instrument recording, natural note attacks and decay, no accompaniment or vocals."
+        },
+        {
+          "id": "harp",
+          "label": "Harp",
+          "prompt": "Solo acoustic concert harp, four ascending plucked notes with ringing string decay. Clean solo acoustic instrument recording, natural note attacks and decay, no accompaniment or vocals."
+        }
+      ],
+      "recommendedDuration": 6
+    },
+    {
+      "id": "vehicles",
+      "label": "Vehicles",
+      "description": "Authentic, recognizable vehicles recordings for educational playback.",
+      "items": [
+        {
+          "id": "car-engine",
+          "label": "Car engine",
+          "prompt": "Real gasoline passenger car, starter motor cranks, engine catches and settles into steady idle. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "motorcycle",
+          "label": "Motorcycle",
+          "prompt": "Real motorcycle, four-stroke engine idles then briefly revs with distinctive exhaust pulses. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "train",
+          "label": "Train",
+          "prompt": "Real diesel railway locomotive, short two-tone train horn followed by rhythmic rolling steel wheel clatter. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "airplane",
+          "label": "Airplane",
+          "prompt": "Real commercial jet airplane, smooth rising turbine whine and broad rushing engine roar during takeoff. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "helicopter",
+          "label": "Helicopter",
+          "prompt": "Real helicopter, rhythmic chopping rotor blades and steady low mechanical engine hum. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "boat",
+          "label": "Boat",
+          "prompt": "Real small motorboat, steady outboard motor sputter with water lapping against hull. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "bicycle-bell",
+          "label": "Bicycle bell",
+          "prompt": "Real mechanical bicycle bell, one bright metallic ding with a short ringing decay. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "bus",
+          "label": "Bus",
+          "prompt": "Real diesel city bus, low heavy engine rumble followed by a brief pneumatic air brake hiss. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        }
+      ],
+      "recommendedDuration": 7
+    },
+    {
+      "id": "nature",
+      "label": "Nature",
+      "description": "Authentic, recognizable nature recordings for educational playback.",
+      "items": [
+        {
+          "id": "rain",
+          "label": "Rain",
+          "prompt": "Steady light rain, individual water droplets pattering against a window. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "thunder",
+          "label": "Thunder",
+          "prompt": "One distant thunder rumble, low rolling bass with gradual onset and natural fading tail. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "ocean-waves",
+          "label": "Ocean waves",
+          "prompt": "Ocean surf, one small wave washes onto a sandy shore and retreats with soft foamy hiss. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "river",
+          "label": "River",
+          "prompt": "Shallow river, continuous flowing water bubbling over smooth stones. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "wind",
+          "label": "Wind",
+          "prompt": "Light wind blowing through tree foliage, soft irregular airy rustling. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "fire-crackle",
+          "label": "Fire crackle",
+          "prompt": "Small wood campfire, irregular dry wood crackles and small popping sounds. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "waterfall",
+          "label": "Waterfall",
+          "prompt": "Waterfall, continuous dense rushing and splashing falling water. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "leaves",
+          "label": "Leaves",
+          "prompt": "Dry fallen leaves, three footsteps producing crisp irregular crunches and rustles. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        }
+      ],
+      "recommendedDuration": 8
+    },
+    {
+      "id": "household",
+      "label": "Household sounds",
+      "description": "Authentic, recognizable household sounds recordings for educational playback.",
+      "items": [
+        {
+          "id": "door-knock",
+          "label": "Door knock",
+          "prompt": "Three distinct knuckle knocks on a solid wooden door, short hollow wooden impacts. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "door-creak",
+          "label": "Door creak",
+          "prompt": "Wooden door slowly opening, one brief natural hinge squeak and creak. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "glass-breaking",
+          "label": "Glass clink",
+          "prompt": "Two drinking glasses gently touching once, clear high metallic-like glass ring and decay. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "clock-ticking",
+          "label": "Clock ticking",
+          "prompt": "Mechanical analog clock, regular alternating tick-tock sounds at one-second intervals. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "vacuum-cleaner",
+          "label": "Vacuum cleaner",
+          "prompt": "Household vacuum cleaner, steady electric motor whir and suction airflow. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "phone-ringing",
+          "label": "Phone ringing",
+          "prompt": "Traditional telephone, two short cycles of recognizable mechanical bell ringing. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "camera-shutter",
+          "label": "Camera shutter",
+          "prompt": "Mechanical camera shutter, one crisp click-clack from a single exposure. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        },
+        {
+          "id": "keyboard-typing",
+          "label": "Keyboard typing",
+          "prompt": "Computer keyboard, short sequence of distinct irregular key presses and releases. Realistic close or clearly audible field recording, natural pitch and timing, isolated foreground source, minimal background ambience, no music or speech."
+        }
+      ],
+      "recommendedDuration": 5
+    }
+  ]
+}

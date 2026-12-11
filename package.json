@@ -1,0 +1,13 @@
+{
+  "name": "sonic-forge",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "frontend:install": "npm install --prefix frontend",
+    "api": "/home/gdiplserver2/miniforge3/bin/python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 2121",
+    "dev": "bash scripts/dev.sh",
+    "start": "npm run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview"
+  }
+}

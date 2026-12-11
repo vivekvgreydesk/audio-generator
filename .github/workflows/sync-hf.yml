@@ -1,0 +1,23 @@
+name: Sync Hugging Face Space
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Sync ZeroGPU app to Hugging Face
+        uses: huggingface/hub-sync@v0.3.0
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: vivekvaland21/audio-generation
+          hf_token: ${{ secrets.HF_TOKEN }}
+          subdirectory: hf-space
+          space_sdk: gradio
