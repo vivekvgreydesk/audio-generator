@@ -8,4 +8,7 @@ safetensors>=0.7.0
 soundfile>=0.13.1
 torch==2.8.0
 torchaudio==2.8.0
+# Stable Audio 3 Medium needs Flash Attention 2. This wheel matches the
+# Hugging Face Space runtime: Python 3.12, PyTorch 2.8, CUDA 12.8.
+flash-attn @ https://wheels.astral.sh/artifacts/b762d5531895bac36f24a64d9598e755e1851e1a814049fdd30006f20cd96875/flash_attn-2.8.3.post1+cu.12.8.torch.2.8-cp312-cp312-manylinux_2_24_x86_64.whl#sha256=b762d5531895bac36f24a64d9598e755e1851e1a814049fdd30006f20cd96875
 tqdm>=4.67.3

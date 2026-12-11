@@ -34,10 +34,20 @@ import torch
 import torchaudio
 from huggingface_hub import snapshot_download
 
+try:
+    import flash_attn
+    from flash_attn import flash_attn_func  # noqa: F401
+except Exception as exc:
+    raise RuntimeError(
+        "Stable Audio 3 Medium requires a compatible Flash Attention 2 runtime. "
+        f"Flash Attention import failed: {exc}"
+    ) from exc
+
 print(
     f"Sonic Forge runtime: torch={torch.__version__}, torchaudio={torchaudio.__version__}",
     flush=True,
 )
+print(f"Flash Attention runtime: {flash_attn.__version__}", flush=True)
 
 
 MODEL_REPO = "stabilityai/stable-audio-3-medium"
